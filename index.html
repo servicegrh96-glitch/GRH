@@ -1074,6 +1074,21 @@
             }
             try { const t = localStorage.getItem(THEME_KEY); if (t) applyTheme(t); } catch (_) {}
             loadData(); document.getElementById("input-date").value = getTodayStr(); renderStatsAndBreakdown(); renderTable();
+            const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyCMhA_69IwFLhePdSlx4WT7Q4CzCxMlj8Pmh5nfTmVqrMpc5xzZrWN_vk-VF-Baq2z/exec";
+async function syncFromSheet() {
+    try {
+        const res = await fetch(SHEET_WEB_APP_URL);
+        const remote = await res.json();
+        if (!Array.isArray(remote)) return;
+        const map = new Map(requests.map(r => [r.id, r]));
+        remote.map(sanitizeItem).filter(Boolean).forEach(item => map.set(item.id, item));
+        requests = Array.from(map.values());
+        saveData();
+        renderStatsAndBreakdown();
+        renderTable();
+    } catch (_) {}
+}
+syncFromSheet();
             document.getElementById("btn-theme").addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
             document.querySelectorAll(".doc-cb").forEach(cb => cb.addEventListener("change", syncCheckboxStyles));
             document.getElementById("btn-select-all").addEventListener("click", () => { document.querySelectorAll(".doc-cb").forEach(cb => cb.checked = true); syncCheckboxStyles(); });
