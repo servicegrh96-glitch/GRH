@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الموارد البشرية — العطل والوثائق الإدارية</title>
+    <style>
+        :root {
+            --bg-app: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-muted: #f1f5f9;
+            --bg-hover: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --border-light: #e2e8f0;
+            --primary: #0f766e;
+            --primary-hover: #115e59;
+            --primary-soft: #ccfbf1;
+            --primary-text: #115e59;
+            --accent: #2563eb;
+            --accent-soft: #dbeafe;
+            --accent-text: #1d4ed8;
+            --green: #15803d;
+            --green-soft: #dcfce7;
+            --green-text: #166534;
+            --amber: #b45309;
+            --amber-soft: #fef3c7;
+            --amber-text: #92400e;
+            --red: #b91c1c;
+            --red-soft: #fee2e2;
+            --red-text: #991b1b;
+            --purple: #6d28d9;
+            --purple-soft: #ede9fe;
+            --purple-text: #5b21b6;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.18);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --font-sans: "Segoe UI", Tahoma, Arial, "Noto Sans Arabic", sans-serif;
+        }
+        [data-theme="dark"] {
+            --bg-app: #0b1220;
+            --bg-surface: #111827;
+            --bg-subtle: #162033;
+            --bg-muted: #1e293b;
+            --bg-hover: #1a2538;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --border-light: #1f2937;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        button, input, select, textarea { font-family: inherit; color: inherit; }
+        button { cursor: pointer; }
+        button:disabled { opacity: 0.55; cursor: not-allowed; }
+        .portal-shell { max-width: 1420px; margin: 0 auto; padding: 20px 18px 56px; }
+        .portal-header {
+            background: var(--bg-surface); border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl); padding: 16px 22px; box-shadow: var(--shadow-md);
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 12px; margin-bottom: 18px; position: relative; overflow: hidden;
+        }
+        .portal-header::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 4px; background: var(--primary); }
+        .brand-wrap { display: flex; align-items: center; gap: 12px; }
+        .brand-badge {
+            width: 46px; height: 46px; border-radius: var(--radius-md);
+            background: var(--primary); color: #ffffff;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .brand-title { font-size: 1.24rem; font-weight: 800; }
+        .brand-sub { font-size: 0.84rem; color: var(--text-secondary); }
+        .portal-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .nav-pill {
+            padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border-color);
+            background: var(--bg-surface); color: var(--text-secondary); font-size: 0.86rem; font-weight: 700;
+        }
+        .nav-pill.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+        .home-hero {
+            background: var(--bg-surface); border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl); padding: 26px; box-shadow: var(--shadow-sm);
+            margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+        }
+        .home-hero h2 { font-size: 1.22rem; font-weight: 800; margin-bottom: 4px; }
+        .home-hero p { font-size: 0.9rem; color: var(--text-secondary); }
+        .home-summary-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+        .summary-chip {
+            background: var(--bg-subtle); border: 1px solid var(--border-light);
+            border-radius: 999px; padding: 7px 14px; font-size: 0.84rem; font-weight: 700;
+        }
+        .home-notices-card {
+            background: var(--bg-surface); border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl); padding: 22px 24px; box-shadow: var(--shadow-sm);
+            margin-bottom: 18px;
+        }
+        .home-notices-header {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border-light);
+        }
+        .home-notices-title { font-size: 1.06rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+        .home-notices-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        @media (max-width: 1024px) { .home-notices-grid { grid-template-columns: 1fr; } }
+        .notice-panel {
+            background: var(--bg-subtle); border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; gap: 10px;
+        }
+        .notice-panel.monthly-window { border-color: #99f6e4; background: #f0fdfa; }
+        [data-theme="dark"] .notice-panel.monthly-window { border-color: #115e59; background: #0f2926; }
+        .notice-panel.ongoing-panel { border-color: #fde68a; background: #fffbeb; }
+        [data-theme="dark"] .notice-panel.ongoing-panel { border-color: #92400e; background: #271b08; }
+        .notice-panel.ending-panel { border-color: #fecaca; background: #fef2f2; }
+        [data-theme="dark"] .notice-panel.ending-panel { border-color: #991b1b; background: #290d10; }
+        .notice-panel-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+        .notice-panel-title { font-size: 0.94rem; font-weight: 800; color: var(--text-primary); }
+        .notice-panel-sub { font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px; }
+        .notice-count-pill {
+            padding: 2px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;
+            background: var(--bg-surface); border: 1px solid var(--border-color); white-space: nowrap;
+        }
+        .notice-list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
+        .notice-item {
+            background: var(--bg-surface); border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.82rem;
+            display: flex; flex-direction: column; gap: 3px;
+        }
+        .notice-item-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-weight: 800; }
+        .notice-item-meta { font-size: 0.75rem; color: var(--text-secondary); }
+        .notice-empty { font-size: 0.82rem; color: var(--text-muted); padding: 10px 0; }
+        .two-doors-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        @media (max-width: 860px) { .two-doors-grid { grid-template-columns: 1fr; } }
+        .door-card {
+            background: var(--bg-surface); border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl); padding: 26px; box-shadow: var(--shadow-sm);
+            display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+            text-align: right; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .door-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+        .door-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+        .door-icon { width: 56px; height: 56px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .door-icon.leaves { background: var(--red-soft); color: var(--red-text); }
+        .door-icon.docs { background: var(--primary-soft); color: var(--primary-text); }
+        .door-title { font-size: 1.22rem; font-weight: 800; margin-bottom: 6px; }
+        .door-desc { font-size: 0.9rem; color: var(--text-secondary); }
+        .door-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .door-metric { background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 12px 14px; }
+        .door-metric-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
+        .door-metric-val { font-size: 1.35rem; font-weight: 800; margin-top: 2px; }
+        .door-cta { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border-light); font-weight: 800; color: var(--primary); font-size: 0.95rem; }
+        .view-panel { display: none; }
+        .view-panel.active { display: block; }
+        .toast-container { position: fixed; bottom: 20px; left: 20px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; max-width: 390px; }
+        .toast-item { background: var(--text-primary); color: var(--bg-surface); padding: 11px 16px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); font-size: 0.85rem; font-weight: 700; }
+        .badge {
+            display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+            border-radius: 999px; font-size: 0.75rem; font-weight: 700; white-space: nowrap;
+        }
+        .badge-sick { background: var(--accent-soft); color: var(--accent-text); }
+        .badge-accident { background: var(--red-soft); color: var(--red-text); }
+        .badge-ongoing { background: var(--amber-soft); color: var(--amber-text); }
+        .badge-active { background: var(--primary-soft); color: var(--primary-text); }
+        .badge-completed { background: var(--bg-muted); color: var(--text-secondary); }
+        .badge-upcoming { background: var(--purple-soft); color: var(--purple-text); }
+        .badge-approved { background: var(--green-soft); color: var(--green-text); }
+        .badge-pending { background: var(--amber-soft); color: var(--amber-text); }
+        .badge-rejected { background: var(--red-soft); color: var(--red-text); }
+        .badge-file { background: var(--bg-muted); color: var(--text-primary); border: 1px solid var(--border-color); font-size: 0.71rem; padding: 2px 7px; }
+        #view-leaves .top-header {
+            background: var(--bg-surface); border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg); padding: 18px 22px; box-shadow: var(--shadow-sm);
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 14px; margin-bottom: 16px;
+        }
+        #view-leaves .brand-block { display: flex; align-items: center; gap: 14px; }
+        #view-leaves .brand-icon {
+            width: 48px; height: 48px; border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--primary), #0d9488);
+            color: #ffffff; display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; box-shadow: var(--shadow-sm);
+        }
+        #view-leaves .brand-title { font-size: 1.28rem; font-weight: 800; color: var(--text-primary); }
+        #view-leaves .brand-subtitle { font-size: 0.85rem; color: var(--text-secondary); margin-top: 2px; }
+        #view-leaves .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        #view-leaves .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid transparent;
+            font-size: 0.86rem; font-weight: 600; white-space: nowrap;
+        }
+        #view-leaves .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+        #view-leaves .btn-outline { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-color); }
+        #view-leaves .btn-subtle { background: var(--bg-muted); color: var(--text-secondary); border-color: var(--border-light); }
+        #view-leaves .btn-success-soft { background: var(--green-soft); color: var(--green-text); border-color: #bbf7d0; }
+        #view-leaves .btn-amber-soft { background: var(--amber-soft); color: var(--amber-text); border-color: #fde68a; }
+        #view-leaves .btn-danger-soft { background: var(--red-soft); color: var(--red-text); border-color: #fecaca; }
+        #view-leaves .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 5px; }
+        #view-leaves .info-strip {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 12px; background: var(--bg-surface); border: 1px solid var(--border-light);
+            border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 16px; box-shadow: var(--shadow-sm);
+        }
+        #view-leaves .backup-reminder-pill {
+            display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem;
+            padding: 5px 11px; border-radius: 999px; background: var(--amber-soft); color: var(--amber-text); font-weight: 600;
+        }
+        #view-leaves .backup-reminder-pill.ok { background: var(--green-soft); color: var(--green-text); }
+        #view-leaves .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+        #view-leaves .stat-card {
+            background: var(--bg-surface); border: 1px solid var(--border-light);
+            border-radius: var(--radius-md); padding: 16px 18px; box-shadow: var(--shadow-sm);
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        #view-leaves .stat-title { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+        #view-leaves .stat-value { font-size: 1.55rem; font-weight: 800; color: var(--text-primary); }
+        #view-leaves .stat-sub { font-size: 0.78rem; color: var(--text-secondary); }
+        #view-leaves .tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        #view-leaves .tab-btn {
+            display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px;
+            border-radius: var(--radius-md); border: 1px solid var(--border-light);
+            background: var(--bg-surface); color: var(--text-secondary); font-size: 0.88rem; font-weight: 700; box-shadow: var(--shadow-sm);
+        }
+        #view-leaves .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+        #view-leaves .tab-count { background: rgba(15, 23, 42, 0.09); padding: 1px 7px; border-radius: 999px; font-size: 0.75rem; }
+        #view-leaves .tab-btn.active .tab-count { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+        #view-leaves .tab-panel { display: none; }
+        #view-leaves .tab-panel.active { display: block; }
+        #view-leaves .card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 16px; }
+        #view-leaves .card-header { padding: 14px 18px; border-bottom: 1px solid var(--border-light); background: var(--bg-subtle); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+        #view-leaves .card-title { font-size: 1rem; font-weight: 800; color: var(--text-primary); }
+        #view-leaves .filters-grid { padding: 14px 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; border-bottom: 1px solid var(--border-light); background: var(--bg-surface); }
+        #view-leaves .form-control, #view-leaves .select-control, #view-leaves .textarea-control {
+            width: 100%; padding: 8px 11px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+            background: var(--bg-surface); color: var(--text-primary); font-size: 0.86rem;
+        }
+        #view-leaves .bulk-bar { display: none; padding: 10px 18px; background: var(--primary-soft); border-bottom: 1px solid #99f6e4; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+        #view-leaves .bulk-bar.visible { display: flex; }
+        #view-leaves .table-wrap { width: 100%; overflow-x: auto; }
+        #view-leaves table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.84rem; }
+        #view-leaves thead th { background: var(--bg-subtle); color: var(--text-secondary); font-weight: 700; padding: 11px 12px; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
+        #view-leaves tbody td { padding: 11px 12px; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+        #view-leaves tbody tr:hover { background: var(--bg-hover); }
+        #view-leaves .worker-name-strong { font-weight: 800; color: var(--text-primary); font-size: 0.9rem; }
+        #view-leaves .sub-note { font-size: 0.75rem; color: var(--text-secondary); margin-top: 3px; }
+        #view-leaves .row-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+        #view-leaves .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.92rem; }
+        #view-leaves .two-col-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+        #view-leaves .alert-item { padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-light); background: var(--bg-subtle); margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
+        #view-leaves .alert-item.danger { background: #fef2f2; border-color: #fecaca; }
+        #view-leaves .alert-item.warn { background: #fffbeb; border-color: #fde68a; }
+        #view-leaves .alert-item.info { background: #eff6ff; border-color: #bfdbfe; }
+        #view-leaves .alert-header-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        #view-leaves .workers-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px 18px; }
+        #view-leaves .worker-card { border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 14px 16px; background: var(--bg-subtle); display: flex; flex-direction: column; gap: 8px; }
+        #view-leaves .worker-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 0.8rem; }
+        #view-leaves .metric-box { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 7px 9px; }
+        #view-leaves .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 1000; padding: 16px; overflow-y: auto; align-items: center; justify-content: center; }
+        #view-leaves .modal-backdrop.open { display: flex; }
+        #view-leaves .modal-dialog { width: 100%; max-width: 680px; background: var(--bg-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--border-light); overflow: hidden; margin: auto; }
+        #view-leaves .modal-dialog.modal-sm { max-width: 460px; }
+        #view-leaves .modal-dialog.modal-lg { max-width: 820px; }
+        #view-leaves .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-subtle); }
+        #view-leaves .modal-title { font-size: 1.02rem; font-weight: 800; }
+        #view-leaves .modal-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-color); background: var(--bg-surface); font-size: 1.15rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+        #view-leaves .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 14px; max-height: 75vh; overflow-y: auto; }
+        #view-leaves .modal-footer { padding: 12px 18px; border-top: 1px solid var(--border-light); background: var(--bg-subtle); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+        #view-leaves .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        #view-leaves .form-group { display: flex; flex-direction: column; gap: 5px; }
+        #view-leaves .form-group label { font-size: 0.83rem; font-weight: 700; color: var(--text-secondary); }
+        #view-leaves .checkbox-line { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; user-select: none; }
+        #view-leaves .checkbox-line input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); }
+        #view-leaves .duration-preview-box { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-muted); border: 1px solid var(--border-light); font-size: 0.86rem; font-weight: 700; color: var(--primary-text); }
+        #view-leaves .templates-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+        #view-leaves .template-chip { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-subtle); color: var(--text-secondary); font-size: 0.75rem; font-weight: 600; }
+        #view-leaves .doc-box { border: 1px dashed var(--border-color); border-radius: var(--radius-md); padding: 12px; background: var(--bg-subtle); display: flex; flex-direction: column; gap: 10px; }
+        #view-leaves .doc-attached-card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+        #view-leaves .doc-preview-stage { border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-subtle); min-height: 280px; max-height: 62vh; padding: 12px; display: flex; align-items: center; justify-content: center; overflow: auto; }
+        #view-leaves .doc-preview-stage img { max-width: 100%; max-height: 56vh; object-fit: contain; border-radius: var(--radius-sm); }
+        #view-leaves .doc-preview-stage iframe { width: 100%; height: 55vh; border: none; border-radius: var(--radius-sm); }
+        #view-leaves .alert-banner { padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.83rem; font-weight: 600; display: none; }
+        #view-leaves .alert-banner.show { display: block; }
+        #view-leaves .alert-banner.error { background: var(--red-soft); color: var(--red-text); border: 1px solid #fecaca; }
+        #view-leaves .alert-banner.warn { background: var(--amber-soft); color: var(--amber-text); border: 1px solid #fde68a; }
+
+        #view-docs .top-header { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 20px 24px; box-shadow: var(--shadow-md); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; position: relative; overflow: hidden; }
+        #view-docs .top-header::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 4px; background: linear-gradient(90deg, var(--primary), #0ea5e9, var(--accent)); }
+        #view-docs .brand-block { display: flex; align-items: center; gap: 14px; }
+        #view-docs .brand-icon { width: 52px; height: 52px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--primary), #0d9488); color: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 8px 18px rgba(15, 118, 110, 0.28); }
+        #view-docs .brand-title { font-size: 1.32rem; font-weight: 800; color: var(--text-primary); }
+        #view-docs .brand-subtitle { font-size: 0.86rem; color: var(--text-secondary); margin-top: 2px; }
+        #view-docs .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        #view-docs .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 15px; border-radius: var(--radius-sm); border: 1px solid transparent; font-size: 0.86rem; font-weight: 700; white-space: nowrap; }
+        #view-docs .btn-primary { background: linear-gradient(135deg, var(--primary), #0d9488); color: #ffffff; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25); }
+        #view-docs .btn-outline { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-color); }
+        #view-docs .btn-subtle { background: var(--bg-muted); color: var(--text-secondary); border-color: var(--border-light); }
+        #view-docs .btn-danger-soft { background: var(--red-soft); color: var(--red-text); border-color: transparent; }
+        #view-docs .btn-sm { padding: 5px 11px; font-size: 0.78rem; border-radius: 7px; }
+        #view-docs .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+        #view-docs .stat-card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 16px 20px; box-shadow: var(--shadow-sm); display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+        #view-docs .stat-card.active-filter { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16); }
+        #view-docs .stat-meta { display: flex; flex-direction: column; gap: 3px; }
+        #view-docs .stat-title { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+        #view-docs .stat-value { font-size: 1.65rem; font-weight: 800; color: var(--text-primary); line-height: 1.15; }
+        #view-docs .stat-ring { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
+        #view-docs .workspace-grid { display: flex; flex-direction: column; gap: 18px; }
+        #view-docs .card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 18px; }
+        #view-docs .card-header { padding: 15px 20px; border-bottom: 1px solid var(--border-light); background: var(--bg-subtle); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+        #view-docs .card-title { font-size: 1rem; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+        #view-docs .form-body { padding: 20px; }
+        #view-docs .form-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        #view-docs .form-group { display: flex; flex-direction: column; gap: 6px; }
+        #view-docs .form-group label { font-size: 0.84rem; font-weight: 700; color: var(--text-secondary); }
+        #view-docs .form-control, #view-docs .select-control { width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary); font-size: 0.88rem; }
+        #view-docs .docs-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 0.8rem; color: var(--text-muted); }
+        #view-docs .docs-checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 10px; background: var(--bg-subtle); padding: 14px; border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+        #view-docs .checkbox-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.86rem; font-weight: 700; cursor: pointer; user-select: none; padding: 8px 11px; border-radius: var(--radius-sm); background: var(--bg-surface); border: 1px solid var(--border-light); }
+        #view-docs .checkbox-line.is-checked { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-text); }
+        #view-docs .checkbox-left { display: flex; align-items: center; gap: 9px; }
+        #view-docs .checkbox-line input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); }
+        #view-docs .chips-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        #view-docs .badge-file { background: var(--bg-muted); color: var(--text-primary); border: 1px solid var(--border-color); font-size: 0.74rem; padding: 2px 9px; }
+        #view-docs .alert-banner { padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.84rem; font-weight: 700; display: none; margin-bottom: 12px; }
+        #view-docs .alert-banner.show { display: block; }
+        #view-docs .alert-banner.error { background: var(--red-soft); color: var(--red-text); border: 1px solid rgba(239, 68, 68, 0.35); }
+        #view-docs .filters-grid { padding: 14px 20px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; border-bottom: 1px solid var(--border-light); background: var(--bg-surface); }
+        #view-docs .quick-status-select { padding: 4px 8px; border-radius: 999px; border: 1px solid var(--border-color); font-size: 0.76rem; font-weight: 700; background: var(--bg-surface); cursor: pointer; }
+        #view-docs .table-wrap { width: 100%; overflow-x: auto; }
+        #view-docs table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.86rem; }
+        #view-docs thead th { background: var(--bg-subtle); color: var(--text-secondary); font-weight: 800; padding: 12px 14px; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
+        #view-docs tbody td { padding: 13px 14px; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+        #view-docs tbody tr:hover { background: var(--bg-hover); }
+        #view-docs .worker-name { font-weight: 800; color: var(--text-primary); font-size: 0.92rem; }
+        #view-docs .worker-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+        #view-docs .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+        #view-docs .empty-state { text-align: center; padding: 44px 20px; color: var(--text-muted); font-size: 0.94rem; }
+        #view-docs .breakdown-list { padding: 16px 20px 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px 18px; }
+        #view-docs .breakdown-row { display: grid; grid-template-columns: 220px minmax(0, 1fr) 44px; align-items: center; gap: 10px; font-size: 0.82rem; }
+        #view-docs .breakdown-label { font-weight: 700; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #view-docs .progress-track { height: 8px; background: var(--bg-muted); border-radius: 999px; overflow: hidden; }
+        #view-docs .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #0ea5e9); border-radius: 999px; }
+        #view-docs .breakdown-count { font-weight: 800; text-align: left; color: var(--text-primary); }
+    </style>
+</head>
+<body>
+    <div class="portal-shell">
+        <header class="portal-header">
+            <div class="brand-wrap">
+                <div class="brand-badge" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">بوابة الموارد البشرية</h1>
+                    <p class="brand-sub">إدارة العطل المرضية وحوادث العمل وطلبات الوثائق الإدارية</p>
+                </div>
+            </div>
+            <nav class="portal-nav" aria-label="التنقل بين الصفحات">
+                <button type="button" class="nav-pill active" data-route="home">الرئيسية</button>
+                <button type="button" class="nav-pill" data-route="leaves">العطل وحوادث العمل</button>
+                <button type="button" class="nav-pill" data-route="docs">طلبات الوثائق الإدارية</button>
+            </nav>
+        </header>
+
+        <section class="view-panel active" id="view-home" aria-label="الصفحة الرئيسية">
+
+
+            <section class="home-notices-card" aria-label="الإشعارات التذكيرية لإعداد ATS و La Reprise">
+                <div class="home-notices-header">
+                    <div>
+                        <h3 class="home-notices-title">🔔 الإشعارات التذكيرية لإعداد ATS و La Reprise</h3>
+                        <p class="notice-panel-sub" id="home-notice-date-banner">جاري فحص التاريخ الحالي...</p>
+                    </div>
+                    <span class="badge badge-file" id="home-notice-window-badge">اليوم 2 و 3 من الشهر</span>
+                </div>
+
+                <div class="home-notices-grid" style="grid-template-columns: 1fr;">
+                    <div class="notice-panel ending-panel">
+                        <div class="notice-panel-top">
+                            <div>
+                                <div class="notice-panel-title">ستنتهي قريباً</div>
+                                <div class="notice-panel-sub">تنبيه مسبق لإعداد ATS و La Reprise قبل انتهاء العطلة أو الحادث</div>
+                            </div>
+                            <span class="notice-count-pill" id="home-count-ending">0</span>
+                        </div>
+                        <div class="notice-list" id="home-list-ending"></div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="two-doors-grid">
+                <button type="button" class="door-card" data-route="leaves">
+                    <div>
+                        <div class="door-top">
+                            <div class="door-icon leaves" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    <path d="M12 8v8"></path>
+                                    <path d="M8 12h8"></path>
+                                </svg>
+                            </div>
+                            <span class="badge badge-ongoing">متابعة فورية</span>
+                        </div>
+                        <div style="margin-top: 16px;">
+                            <h3 class="door-title">نظام تتبع العطل المرضية وحوادث العمل</h3>
+                            <p class="door-desc">إدارة العطل المستمرة، حوادث العمل، إرفاق ومعاينة الوثائق الطبية، التنبيهات الذكية، وتقارير العمال.</p>
+                        </div>
+                    </div>
+                    <div class="door-metrics">
+                        <div class="door-metric">
+                            <div class="door-metric-label">إجمالي السجلات</div>
+                            <div class="door-metric-val" id="home-leaves-total">0</div>
+                        </div>
+                        <div class="door-metric">
+                            <div class="door-metric-label">الغائبون حالياً</div>
+                            <div class="door-metric-val" id="home-leaves-absent" style="color: var(--amber);">0</div>
+                        </div>
+                    </div>
+                    <div class="door-cta">
+                        <span>الدخول إلى صفحة العطل وحوادث العمل</span>
+                        <span>←</span>
+                    </div>
+                </button>
+
+                <button type="button" class="door-card" data-route="docs">
+                    <div>
+                        <div class="door-top">
+                            <div class="door-icon docs" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                </svg>
+                            </div>
+                            <span class="badge badge-active">إدارة فورية</span>
+                        </div>
+                        <div style="margin-top: 16px;">
+                            <h3 class="door-title">نظام تتبع طلبات الوثائق الإدارية</h3>
+                            <p class="door-desc">تسجيل وتعديل طلبات الوثائق القانونية والاجتماعية (ATS، CNR، شهادات العمل)، وتحديث الحالة وتوزيع الوثائق.</p>
+                        </div>
+                    </div>
+                    <div class="door-metrics">
+                        <div class="door-metric">
+                            <div class="door-metric-label">إجمالي الطلبات</div>
+                            <div class="door-metric-val" id="home-docs-total">0</div>
+                        </div>
+                        <div class="door-metric">
+                            <div class="door-metric-label">قيد المعالجة</div>
+                            <div class="door-metric-val" id="home-docs-pending" style="color: var(--amber-text);">0</div>
+                        </div>
+                    </div>
+                    <div class="door-cta">
+                        <span>الدخول إلى صفحة طلبات الوثائق</span>
+                        <span>←</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <section class="view-panel" id="view-leaves" aria-label="نظام تتبع العطل المرضية وحوادث العمل">
+            <div class="app-shell">
+                <header class="top-header">
+                    <div class="brand-block">
+                        <div class="brand-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="M12 8v8"></path>
+                                <path d="M8 12h8"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="brand-title">نظام تتبع العطل المرضية وحوادث العمل</h1>
+                            <p class="brand-subtitle">متابعة العطل المستمرة، حوادث العمل، الوثائق المرفقة، والتقارير الذكية للعمال</p>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-primary" id="btn-open-add">إضافة عطلة جديدة</button>
+                        <button type="button" class="btn btn-outline" id="btn-export-csv">تصدير CSV</button>
+                        <button type="button" class="btn btn-outline" id="btn-export-json">نسخ احتياطي JSON</button>
+                        <button type="button" class="btn btn-outline" id="btn-import-json-trigger">استيراد JSON</button>
+                        <input type="file" id="input-import-json" accept=".json,application/json" style="display:none;">
+                        <button type="button" class="btn btn-subtle" id="btn-print-report">طباعة / PDF</button>
+                        <button type="button" class="btn btn-danger-soft" id="btn-clear-all">مسح جميع البيانات</button>
+                    </div>
+                </header>
+
+                <section class="info-strip" aria-label="تذكير النسخ الاحتياطي">
+                    <div class="backup-reminder-pill" id="backup-status-pill">
+                        <span id="backup-status-text">تذكير: لم يتم حفظ نسخة احتياطية بعد</span>
+                    </div>
+                </section>
+
+                <section class="stats-grid" id="stats-grid" aria-label="إحصائيات العطل وحوادث العمل"></section>
+
+                <nav class="tabs-bar" aria-label="تبويبات نظام العطل">
+                    <button type="button" class="tab-btn active" data-tab="records">سجل العطل <span class="tab-count" id="count-tab-records">0</span></button>
+                    <button type="button" class="tab-btn" data-tab="absent">الغائبون حالياً <span class="tab-count" id="count-tab-absent">0</span></button>
+                    <button type="button" class="tab-btn" data-tab="alerts">التنبيهات الذكية <span class="tab-count" id="count-tab-alerts">0</span></button>
+                    <button type="button" class="tab-btn" data-tab="workers">تقارير العمال <span class="tab-count" id="count-tab-workers">0</span></button>
+                </nav>
+
+                <section class="tab-panel active" id="panel-records">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">قائمة العطل المرضية وحوادث العمل</h2>
+                            <button type="button" class="btn btn-subtle btn-sm" id="btn-reset-filters">إعادة ضبط الفلاتر</button>
+                        </div>
+                        <div class="filters-grid">
+                            <input type="search" id="filter-search" class="form-control" placeholder="بحث باسم العامل أو الملاحظات أو الوثيقة...">
+                            <select id="filter-month" class="select-control" aria-label="فرز حسب الشهر"><option value="all">كل الأشهر</option></select>
+                            <select id="filter-worker" class="select-control" aria-label="فرز حسب العامل"><option value="all">كل العمال</option></select>
+                            <select id="leaves-filter-type" class="select-control" aria-label="فرز حسب نوع العطلة">
+                                <option value="all">كل أنواع العطل</option>
+                                <option value="عطلة مرضية">عطلة مرضية</option>
+                                <option value="حادث عمل">حادث عمل</option>
+                            </select>
+                            <select id="filter-status" class="select-control" aria-label="فرز حسب الحالة الزمنية أو الطلب">
+                                <option value="all">كل الحالات</option>
+                                <option value="ongoing">عطلة مستمرة (بدون نهاية)</option>
+                                <option value="active">جارية حالياً</option>
+                                <option value="upcoming">قادمة</option>
+                                <option value="completed">منتهية</option>
+                                <option value="مقبولة">طلب مقبول</option>
+                                <option value="قيد المراجعة">قيد المراجعة</option>
+                                <option value="مرفوضة">طلب مرفوض</option>
+                            </select>
+                        </div>
+                        <div class="bulk-bar" id="bulk-bar">
+                            <div><strong id="bulk-selected-count">0</strong> سجل محدد</div>
+                            <div class="row-actions">
+                                <button type="button" class="btn btn-success-soft btn-sm" data-bulk-status="مقبولة">اعتماد المحدد</button>
+                                <button type="button" class="btn btn-amber-soft btn-sm" data-bulk-status="قيد المراجعة">قيد المراجعة</button>
+                                <button type="button" class="btn btn-danger-soft btn-sm" data-bulk-status="مرفوضة">رفض المحدد</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="btn-bulk-clear">إلغاء التحديد</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th style="width: 38px;"><input type="checkbox" id="select-all-rows" aria-label="تحديد جميع السجلات الظاهرة"></th>
+                                        <th>العامل</th>
+                                        <th>نوع العطلة</th>
+                                        <th>تاريخ البداية</th>
+                                        <th>تاريخ النهاية</th>
+                                        <th>المدة</th>
+                                        <th>الحالة الزمنية</th>
+                                        <th>حالة الطلب</th>
+                                        <th>الوثيقة</th>
+                                        <th>الملاحظات</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="records-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tab-panel" id="panel-absent">
+                    <div class="two-col-grid">
+                        <div class="card"><div class="card-header"><h2 class="card-title">العمال الغائبون حالياً (مستمرة أو جارية)</h2></div><div id="currently-absent-list" style="padding: 14px 18px;"></div></div>
+                        <div class="card"><div class="card-header"><h2 class="card-title">تذكير بالعودة المتوقعة (اليوم أو غداً)</h2></div><div id="upcoming-returns-list" style="padding: 14px 18px;"></div></div>
+                    </div>
+                </section>
+
+                <section class="tab-panel" id="panel-alerts">
+                    <div class="two-col-grid">
+                        <div class="card"><div class="card-header"><h2 class="card-title">تنبيهات العطل الطويلة والوثائق الناقصة</h2></div><div id="long-and-doc-alerts" style="padding: 14px 18px;"></div></div>
+                        <div class="card"><div class="card-header"><h2 class="card-title">مؤشر تكرار الغياب وأنماطه لكل عامل</h2></div><div id="pattern-alerts" style="padding: 14px 18px;"></div></div>
+                    </div>
+                </section>
+
+                <section class="tab-panel" id="panel-workers">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">تقارير العمال حسب إجمالي أيام الغياب</h2>
+                            <span class="sub-note">بدون رصيد سنوي محدد — يعرض إجمالي العطل والأيام وتفصيل المرضية وحوادث العمل</span>
+                        </div>
+                        <div class="workers-grid" id="workers-report-grid"></div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="modal-backdrop" id="record-modal" role="dialog" aria-modal="true" aria-labelledby="record-modal-title">
+                <div class="modal-dialog">
+                    <div class="modal-header"><h2 class="modal-title" id="record-modal-title">إضافة عطلة جديدة</h2><button type="button" class="modal-close" id="close-record-modal" aria-label="إغلاق">×</button></div>
+                    <form id="record-form" novalidate>
+                        <div class="modal-body">
+                            <div class="alert-banner error" id="form-error-box"></div>
+                            <div class="alert-banner warn" id="form-overlap-box"><div id="form-overlap-text"></div><div style="margin-top: 8px;"><button type="button" class="btn btn-amber-soft btn-sm" id="btn-confirm-overlap">المتابعة وحفظ السجل رغم التداخل</button></div></div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="input-worker-name">اسم العامل *</label><input type="text" id="input-worker-name" class="form-control" required placeholder="مثال: كريم بوعلام" list="workers-datalist"><datalist id="workers-datalist"></datalist></div>
+                                <div class="form-group"><label for="input-leave-type">نوع العطلة *</label><select id="input-leave-type" class="select-control"><option value="عطلة مرضية">عطلة مرضية</option><option value="حادث عمل">حادث عمل</option></select></div>
+                            </div>
+                            <div class="form-row" id="accident-file-row" style="display: none;">
+                                <div class="form-group"><label for="input-accident-status">حالة ملف حادث العمل</label><select id="input-accident-status" class="select-control"><option value="بانتظار شهادة/تقرير">بانتظار شهادة/تقرير</option><option value="قيد المتابعة الطبية">قيد المتابعة الطبية</option><option value="مكتمل الملف">مكتمل الملف</option></select></div>
+                                <div class="form-group"><label for="input-linked-record">ربط بحالة سابقة / انتكاسة (اختياري)</label><select id="input-linked-record" class="select-control"><option value="">لا يوجد ربط بحالة سابقة</option></select></div>
+                            </div>
+                            <div class="form-row" id="normal-link-row"><div class="form-group" style="grid-column: 1 / -1;"><label for="input-linked-record-alt">ربط بحالة سابقة / انتكاسة (اختياري)</label><select id="input-linked-record-alt" class="select-control"><option value="">لا يوجد ربط بحالة سابقة</option></select></div></div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="input-start-date">تاريخ البداية *</label><input type="date" id="input-start-date" class="form-control" required></div>
+                                <div class="form-group"><label for="input-end-date">تاريخ النهاية</label><input type="date" id="input-end-date" class="form-control"></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group" style="justify-content: center;"><label class="checkbox-line" for="input-is-ongoing"><input type="checkbox" id="input-is-ongoing"><span>العطلة لا تزال مستمرة (بدون تاريخ نهاية)</span></label></div>
+                                <div class="form-group"><label for="input-approval-status">حالة الطلب</label><select id="input-approval-status" class="select-control"><option value="مقبولة">مقبولة</option><option value="قيد المراجعة">قيد المراجعة</option><option value="مرفوضة">مرفوضة</option></select></div>
+                            </div>
+                            <div class="form-group"><label>المدة المحتسبة (حسب الأيام التقويمية)</label><div class="duration-preview-box" id="modal-duration-preview">0 يوم (أقل من شهر / 0 يوم)</div></div>
+                            <div class="form-group">
+                                <label for="leaves-input-notes">الملاحظات والتفاصيل</label>
+                                <textarea id="leaves-input-notes" class="textarea-control" rows="2"></textarea>
+                                <div class="templates-bar">
+                                    <button type="button" class="template-chip" data-tpl="شهادة طبية مقدمة">شهادة طبية مقدمة</button>
+                                    <button type="button" class="template-chip" data-tpl="إصابة أثناء العمل">إصابة أثناء العمل</button>
+                                    <button type="button" class="template-chip" data-tpl="تمديد عطلة">تمديد عطلة</button>
+                                    <button type="button" class="template-chip" data-tpl="فحص طبي">فحص طبي</button>
+                                    <button type="button" class="template-chip" data-tpl="متابعة خارجية">متابعة خارجية</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-document-file">الوثيقة الخاصة بالعطلة المرضية / حادث العمل (صورة أو PDF)</label>
+                                <div class="doc-box">
+                                    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                                        <input type="file" id="input-document-file" class="form-control" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" style="max-width:380px;">
+                                        <span class="sub-note">الحد الأقصى: 3 ميجابايت</span>
+                                    </div>
+                                    <div id="form-doc-preview"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer"><button type="button" class="btn btn-outline" id="cancel-record-modal">إلغاء</button><button type="submit" class="btn btn-primary" id="submit-record-btn">حفظ السجل</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="modal-backdrop" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-header"><h2 class="modal-title" id="doc-modal-title">معاينة الوثيقة</h2><button type="button" class="modal-close" id="close-doc-modal" aria-label="إغلاق">×</button></div>
+                    <div class="modal-body"><div id="doc-modal-meta" class="sub-note"></div><div class="doc-preview-stage" id="doc-modal-stage"></div></div>
+                    <div class="modal-footer"><button type="button" class="btn btn-outline" id="close-doc-modal-btn">إغلاق</button><button type="button" class="btn btn-primary" id="download-doc-modal-btn">تحميل الوثيقة</button></div>
+                </div>
+            </div>
+
+            <div class="modal-backdrop" id="finish-modal" role="dialog" aria-modal="true" aria-labelledby="finish-modal-title">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-header"><h2 class="modal-title" id="finish-modal-title">إنهاء العطلة المستمرة</h2><button type="button" class="modal-close" id="close-finish-modal" aria-label="إغلاق">×</button></div>
+                    <div class="modal-body"><div class="alert-banner error" id="finish-error-box"></div><p id="finish-worker-summary" style="font-size:0.88rem;font-weight:600;"></p><div class="form-group"><label for="finish-end-date">تاريخ نهاية العطلة الفعلي *</label><input type="date" id="finish-end-date" class="form-control" required></div></div>
+                    <div class="modal-footer"><button type="button" class="btn btn-outline" id="cancel-finish-modal">إلغاء</button><button type="button" class="btn btn-primary" id="confirm-finish-btn">تأكيد إنهاء العطلة</button></div>
+                </div>
+            </div>
+
+            <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-header"><h2 class="modal-title" id="confirm-modal-title">تأكيد الإجراء</h2><button type="button" class="modal-close" id="close-confirm-modal" aria-label="إغلاق">×</button></div>
+                    <div class="modal-body"><p id="confirm-modal-message" style="font-size:0.9rem;"></p></div>
+                    <div class="modal-footer"><button type="button" class="btn btn-outline" id="cancel-confirm-btn">إلغاء</button><button type="button" class="btn btn-danger-soft" id="accept-confirm-btn">تأكيد</button></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="view-panel" id="view-docs" aria-label="نظام تتبع طلبات الوثائق الإدارية للعمال">
+            <div class="app-shell">
+                <header class="top-header">
+                    <div class="brand-block">
+                        <div class="brand-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="brand-title">نظام تتبع طلبات الوثائق الإدارية للعمال</h1>
+                            <p class="brand-subtitle">إدارة فورية ومنظمة لطلبات الوثائق القانونية والاجتماعية</p>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn btn-outline" id="btn-theme">الوضع الليلي</button>
+                        <button type="button" class="btn btn-outline" id="docs-btn-export-csv">تصدير CSV</button>
+                        <button type="button" class="btn btn-outline" id="docs-btn-export-json">نسخ احتياطي JSON</button>
+                        <button type="button" class="btn btn-outline" id="docs-btn-import-json-trigger">استيراد JSON</button>
+                        <input type="file" id="docs-input-import-json" accept=".json,application/json" style="display:none;">
+                        <button type="button" class="btn btn-subtle" id="btn-print">طباعة / PDF</button>
+                    </div>
+                </header>
+
+                <section class="stats-grid" aria-label="إحصائيات طلبات الوثائق">
+                    <div class="stat-card active-filter" data-stat-status="all"><div class="stat-meta"><span class="stat-title">إجمالي الطلبات</span><span class="stat-value" id="stat-total">0</span></div><div class="stat-ring" style="background:var(--primary-soft);color:var(--primary-text);">📋</div></div>
+                    <div class="stat-card" data-stat-status="قيد المعالجة"><div class="stat-meta"><span class="stat-title">قيد المعالجة</span><span class="stat-value" id="stat-pending" style="color:var(--amber-text);">0</span></div><div class="stat-ring" style="background:var(--amber-soft);color:var(--amber-text);">⏳</div></div>
+                    <div class="stat-card" data-stat-status="جاهزة للتسليم"><div class="stat-meta"><span class="stat-title">جاهزة للتسليم</span><span class="stat-value" id="stat-ready" style="color:var(--accent-text);">0</span></div><div class="stat-ring" style="background:var(--accent-soft);color:var(--accent-text);">📦</div></div>
+                    <div class="stat-card" data-stat-status="مسلمة"><div class="stat-meta"><span class="stat-title">مسلّمة</span><span class="stat-value" id="stat-delivered" style="color:var(--green-text);">0</span></div><div class="stat-ring" style="background:var(--green-soft);color:var(--green-text);">✅</div></div>
+                </section>
+
+                <div class="workspace-grid">
+                    <aside>
+                        <section class="card" id="form-card">
+                            <div class="card-header"><h2 class="card-title" id="form-title">إدراج طلب وثائق جديد</h2><button type="button" class="btn btn-subtle btn-sm" id="btn-reset-form">إفراغ</button></div>
+                            <form id="docs-doc-request-form" class="form-body" novalidate>
+                                <div class="alert-banner error" id="form-error"></div>
+                                <div class="form-row">
+                                    <div class="form-group"><label for="input-worker">اسم العامل *</label><input type="text" id="input-worker" class="form-control" list="docs-workers-datalist" placeholder="أدخل اسم العامل..." required><datalist id="docs-workers-datalist"></datalist></div>
+                                    <div class="form-group"><label for="input-date">تاريخ الطلب *</label><input type="date" id="input-date" class="form-control" required></div>
+                                    <div class="form-group"><label for="input-status">حالة الطلب</label><select id="input-status" class="select-control"><option value="قيد المعالجة">قيد المعالجة</option><option value="جاهزة للتسليم">جاهزة للتسليم</option><option value="مسلمة">مسلمة</option></select></div>
+                                </div>
+                                <div class="form-group" style="margin-top:14px;">
+                                    <div class="docs-toolbar"><label style="margin:0;">الوثائق المطلوبة</label><div style="display:flex;gap:6px;"><button type="button" class="btn btn-subtle btn-sm" id="btn-select-all">تحديد الكل</button><button type="button" class="btn btn-subtle btn-sm" id="btn-clear-docs">إلغاء</button></div></div>
+                                    <div class="docs-checkbox-grid">
+                                        <label class="checkbox-line"><span class="checkbox-left"><input type="checkbox" class="doc-cb" value="ATS"><span>ATS</span></span></label>
+                                        <label class="checkbox-line"><span class="checkbox-left"><input type="checkbox" class="doc-cb" value="Attestation de travail"><span>Attestation de travail</span></span></label>
+                                        <label class="checkbox-line"><span class="checkbox-left"><input type="checkbox" class="doc-cb" value="Certificat de travail"><span>Certificat de travail</span></span></label>
+                                        <label class="checkbox-line"><span class="checkbox-left"><input type="checkbox" class="doc-cb" value="Fiche de paie"><span>Fiche de paie</span></span></label>
+                                        <label class="checkbox-line"><span class="checkbox-left"><input type="checkbox" class="doc-cb" value="Déclaration d'accident du travail"><span>Déclaration d'accident du travail</span></span></label>
+                                        <label class="checkbox-line"><span class="checkbox-left"><input type="checkbox" class="doc-cb" value="Relevé des émoluments"><span>Relevé des émoluments</span></span></label>
+                                        <label class="checkbox-line"><span class="checkbox-left"><input type="checkbox" class="doc-cb" value="Attestation de travail CNR"><span>Attestation de travail CNR</span></span></label>
+                                        <label class="checkbox-line"><span class="checkbox-left"><input type="checkbox" class="doc-cb" value="Attestation de salaire CNR"><span>Attestation de salaire CNR</span></span></label>
+                                    </div>
+                                </div>
+                                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;">
+                                    <div class="form-group"><label for="input-custom-doc">إضافة وثيقة مخصصة</label><div style="display:flex;gap:8px;"><input type="text" id="input-custom-doc" class="form-control" placeholder="اكتب اسم وثيقة أخرى..."><button type="button" class="btn btn-outline" id="btn-add-custom">إضافة</button></div><div id="custom-chips" class="chips-bar"></div></div>
+                                    <div class="form-group"><label for="docs-input-notes">ملاحظات الطلب</label><input type="text" id="docs-input-notes" class="form-control" placeholder="مثال: ملف البنك، السكن، الضمان الاجتماعي..."></div>
+                                </div>
+                                <div style="margin-top:16px;display:flex;gap:8px;"><button type="submit" class="btn btn-primary" id="btn-submit" style="flex:1;">حفظ طلب الوثائق</button></div>
+                            </form>
+                        </section>
+                        <section class="card"><div class="card-header"><h2 class="card-title">توزيع الوثائق المطلوبة</h2></div><div class="breakdown-list" id="docs-breakdown"></div></section>
+                    </aside>
+                    <main>
+                        <section class="card">
+                            <div class="card-header"><h2 class="card-title">سجل طلبات الوثائق <span class="badge badge-file" id="results-count">0</span></h2><button type="button" class="btn btn-subtle btn-sm" id="docs-btn-reset-filters">إعادة ضبط الفلاتر</button></div>
+                            <div class="filters-grid">
+                                <input type="search" id="docs-filter-search" class="form-control" placeholder="بحث باسم العامل أو الوثيقة أو الملاحظات...">
+                                <select id="docs-filter-type" class="select-control" aria-label="فرز حسب نوع الوثيقة">
+                                    <option value="all">كل الوثائق</option>
+                                    <option value="ATS">ATS</option>
+                                    <option value="Attestation de travail">Attestation de travail</option>
+                                    <option value="Certificat de travail">Certificat de travail</option>
+                                    <option value="Fiche de paie">Fiche de paie</option>
+                                    <option value="Déclaration d'accident du travail">Déclaration d'accident du travail</option>
+                                    <option value="Relevé des émoluments">Relevé des émoluments</option>
+                                    <option value="Attestation de travail CNR">Attestation de travail CNR</option>
+                                    <option value="Attestation de salaire CNR">Attestation de salaire CNR</option>
+                                    <option value="__custom__">وثائق مخصصة / أخرى</option>
+                                </select>
+                                <select id="docs-filter-status" class="select-control" aria-label="فرز حسب الحالة">
+                                    <option value="all">كل الحالات</option>
+                                    <option value="قيد المعالجة">قيد المعالجة</option>
+                                    <option value="جاهزة للتسليم">جاهزة للتسليم</option>
+                                    <option value="مسلمة">مسلمة</option>
+                                </select>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead><tr><th>العامل</th><th>الوثائق المطلوبة</th><th>التاريخ</th><th>الحالة السريعة</th><th>الملاحظات</th><th>الإجراءات</th></tr></thead>
+                                    <tbody id="requests-tbody"></tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </main>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <script>
+        window.__initLeavesModule = function () {
+            "use strict";
+            const STORAGE_RECORDS_KEY = "hr_sick_leave_accident_records_v3", STORAGE_MODE_KEY = "hr_sick_leave_calc_mode_v3", STORAGE_BACKUP_TS_KEY = "hr_sick_leave_last_backup_v3", MAX_DOC_BYTES = 3 * 1024 * 1024;
+            let records = [], calcMode = "calendar", activeTab = "records", selectedIds = new Set(), editingRecordId = null, finishingRecordId = null, allowOverlapOnce = false, confirmCallback = null, draftDocument = null, currentPreviewDoc = null;
+            function escapeHtml(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+            function showToast(m) { const c = document.getElementById("toast-container"); if (!c) return; const e = document.createElement("div"); e.className = "toast-item"; e.textContent = m; c.appendChild(e); setTimeout(() => e.remove(), 3400); }
+            function openConfirmModal(t, m, cb) { confirmCallback = cb; document.getElementById("confirm-modal-title").textContent = t; document.getElementById("confirm-modal-message").textContent = m; document.getElementById("confirm-modal").classList.add("open"); }
+            function closeConfirmModal() { confirmCallback = null; document.getElementById("confirm-modal").classList.remove("open"); }
+            function formatBytes(b) { const n = Number(b) || 0; return n < 1024 ? `${n} بايت` : n < 1048576 ? `${(n / 1024).toFixed(1)} ك.ب` : `${(n / 1048576).toFixed(2)} م.ب`; }
+            function parseLocalDate(s) { if (!s) return null; const p = s.split("-"); if (p.length !== 3) return null; const y = +p[0], m = +p[1], d = +p[2]; const dt = new Date(y, m - 1, d); if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null; dt.setHours(0, 0, 0, 0); return dt; }
+            function toLocalDateStr(dt) { return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`; }
+            function getTodayStr() { const n = new Date(); n.setHours(0, 0, 0, 0); return toLocalDateStr(n); }
+            function addDaysToStr(s, d) { const dt = parseLocalDate(s) || new Date(); dt.setDate(dt.getDate() + d); return toLocalDateStr(dt); }
+            function diffCalendarDaysInclusive(sStr, eStr) { const s = parseLocalDate(sStr), e = parseLocalDate(eStr); return (!s || !e || e < s) ? 0 : Math.round((e - s) / 86400000) + 1; }
+            function getEffectiveEndDate(r) { const o = Boolean(r.isOngoing || !r.endDate); if (o) { const t = getTodayStr(); return r.startDate > t ? r.startDate : t; } return r.endDate; }
+            function calculateRecordDays(r) { return (!r || !r.startDate) ? 0 : diffCalendarDaysInclusive(r.startDate, getEffectiveEndDate(r)); }
+            function formatDaysWithMonthsParens(days) {
+                const n = Math.max(0, Math.floor(Number(days) || 0));
+                if (n < 30) return `${n} ${n === 1 ? "يوم" : "أيام"} (أقل من شهر - ${n} ${n === 1 ? "يوم" : "أيام"})`;
+                const m = Math.floor(n / 30), r = n % 30;
+                const ml = m === 1 ? "شهر واحد" : m === 2 ? "شهران" : `${m} أشهر`;
+                if (!r) return `${n} يوماً (${ml})`;
+                return `${n} يوماً (${ml} و ${r === 1 ? "يوم واحد" : r === 2 ? "يومان" : `${r} أيام`})`;
+            }
+            function getRecordTimeStatus(r) {
+                const t = getTodayStr(), o = Boolean(r.isOngoing || !r.endDate);
+                if (o) return r.startDate > t ? { key: "upcoming", label: "قادمة (مستمرة)", badgeClass: "badge-upcoming" } : { key: "ongoing", label: "مستمرة", badgeClass: "badge-ongoing" };
+                if (r.startDate > t) return { key: "upcoming", label: "قادمة", badgeClass: "badge-upcoming" };
+                if (r.endDate < t) return { key: "completed", label: "منتهية", badgeClass: "badge-completed" };
+                return { key: "active", label: "جارية حالياً", badgeClass: "badge-active" };
+            }
+            function getWeekdayArabicName(s) { const dt = parseLocalDate(s); return dt ? ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"][dt.getDay()] || "" : ""; }
+            function formatMonthLabel(ym) { const [y, m] = (ym || "").split("-"); const ms = ["جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان", "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]; return `${ms[+m - 1] || m} ${y} (${ym})`; }
+            function sanitizeRecord(item) {
+                if (!item || typeof item !== "object") return null;
+                const workerName = String(item.workerName || "").trim(), startDate = String(item.startDate || "").trim();
+                if (!workerName || !parseLocalDate(startDate)) return null;
+                const isOngoing = Boolean(item.isOngoing || !item.endDate), endDate = isOngoing ? "" : String(item.endDate || "").trim();
+                const type = item.type === "حادث عمل" ? "حادث عمل" : "عطلة مرضية";
+                const approvalStatus = ["مقبولة", "قيد المراجعة", "مرفوضة"].includes(item.approvalStatus) ? item.approvalStatus : "مقبولة";
+                const accidentFileStatus = type === "حادث عمل" ? (["بانتظار شهادة/تقرير", "قيد المتابعة الطبية", "مكتمل الملف"].includes(item.accidentFileStatus) ? item.accidentFileStatus : "بانتظار شهادة/تقرير") : "";
+                const doc = item.document && item.document.name ? { name: String(item.document.name), type: String(item.document.type || ""), size: Number(item.document.size) || 0, dataUrl: String(item.document.dataUrl || ""), addedAt: item.document.addedAt || new Date().toISOString() } : null;
+                return { id: String(item.id || ("rec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7))), workerName, type, accidentFileStatus, startDate, endDate, isOngoing, approvalStatus, linkedRecordId: item.linkedRecordId ? String(item.linkedRecordId) : "", notes: String(item.notes || "").trim(), document: doc, createdAt: item.createdAt || new Date().toISOString() };
+            }
+            function loadFromStorage() {
+                try { const p = JSON.parse(localStorage.getItem(STORAGE_RECORDS_KEY) || "[]"); records = Array.isArray(p) ? p.map(sanitizeRecord).filter(Boolean) : []; } catch (_) { records = []; }
+            }
+            function saveToStorage() {
+                try { localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(records)); localStorage.setItem(STORAGE_MODE_KEY, calcMode); } catch (_) { showToast("تعذر الحفظ."); }
+            }
+            function updateBackupReminderUI() {
+                const pill = document.getElementById("backup-status-pill"), text = document.getElementById("backup-status-text");
+                if (!pill || !text) return;
+                const ts = localStorage.getItem(STORAGE_BACKUP_TS_KEY) || "";
+                if (!ts) { pill.className = "backup-reminder-pill"; text.textContent = "تذكير: لم يتم حفظ نسخة احتياطية بعد"; return; }
+                const d = Math.floor((Date.now() - new Date(ts).getTime()) / 86400000);
+                pill.className = d <= 7 ? "backup-reminder-pill ok" : "backup-reminder-pill";
+                text.textContent = d <= 7 ? `آخر نسخة احتياطية: ${new Date(ts).toLocaleDateString("ar-DZ")}` : `تنبيه: مرّ ${d} يوماً على آخر نسخة احتياطية`;
+            }
+            function markBackupDone() { try { localStorage.setItem(STORAGE_BACKUP_TS_KEY, new Date().toISOString()); } catch (_) {} updateBackupReminderUI(); }
+            function getFilteredRecords() {
+                const q = (document.getElementById("filter-search").value || "").trim().toLowerCase(), m = document.getElementById("filter-month").value, w = document.getElementById("filter-worker").value, t = document.getElementById("leaves-filter-type").value, s = document.getElementById("filter-status").value;
+                return records.filter(r => {
+                    if (w !== "all" && r.workerName !== w) return false;
+                    if (t !== "all" && r.type !== t) return false;
+                    if (m !== "all") { const sy = (r.startDate || "").slice(0, 7), ey = r.endDate ? r.endDate.slice(0, 7) : getTodayStr().slice(0, 7); if (sy !== m && ey !== m) return false; }
+                    if (s !== "all") { const st = getRecordTimeStatus(r); if (["ongoing", "active", "upcoming", "completed"].includes(s)) { if (st.key !== s) return false; } else if (r.approvalStatus !== s) return false; }
+                    if (q && ![r.workerName, r.type, r.accidentFileStatus, r.notes, r.document?.name || ""].join(" ").toLowerCase().includes(q)) return false;
+                    return true;
+                }).sort((a, b) => b.startDate.localeCompare(a.startDate));
+            }
+            function populateFilterDropdowns() {
+                const ms = document.getElementById("filter-month"), ws = document.getElementById("filter-worker"), dl = document.getElementById("workers-datalist");
+                const pm = ms.value, pw = ws.value, months = new Set(), workers = new Set();
+                records.forEach(r => { if (r.startDate?.length >= 7) months.add(r.startDate.slice(0, 7)); if (r.endDate?.length >= 7) months.add(r.endDate.slice(0, 7)); if (r.workerName) workers.add(r.workerName); });
+                const sm = Array.from(months).sort().reverse(), sw = Array.from(workers).sort((a, b) => a.localeCompare(b, "ar"));
+                ms.innerHTML = '<option value="all">كل الأشهر</option>' + sm.map(ym => `<option value="${escapeHtml(ym)}">${escapeHtml(formatMonthLabel(ym))}</option>`).join(""); ms.value = sm.includes(pm) ? pm : "all";
+                ws.innerHTML = '<option value="all">كل العمال</option>' + sw.map(x => `<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join(""); ws.value = sw.includes(pw) ? pw : "all";
+                if (dl) dl.innerHTML = sw.map(x => `<option value="${escapeHtml(x)}"></option>`).join("");
+            }
+            function checkDateOverlap(c, ig) {
+                const cs = parseLocalDate(c.startDate), ce = parseLocalDate(getEffectiveEndDate(c));
+                if (!cs || !ce) return null;
+                const wn = c.workerName.trim().toLowerCase();
+                for (const r of records) {
+                    if (ig && r.id === ig) continue;
+                    if (r.workerName.trim().toLowerCase() !== wn) continue;
+                    const rs = parseLocalDate(r.startDate), re = parseLocalDate(getEffectiveEndDate(r));
+                    if (rs && re && cs <= re && ce >= rs) return r;
+                }
+                return null;
+            }
+            function computeSmartAlertsAndAnalytics() {
+                const today = getTodayStr(), tomorrow = addDaysToStr(today, 1);
+                const currentlyAbsent = [], upcomingReturns = [], longAndDocAlerts = [], byWorker = new Map();
+                records.forEach(r => {
+                    const days = calculateRecordDays(r), st = getRecordTimeStatus(r), isOngoing = Boolean(r.isOngoing || !r.endDate);
+                    if (st.key === "ongoing" || st.key === "active") currentlyAbsent.push({ record: r, days, statusLabel: st.label });
+                    if (!isOngoing && (r.endDate === today || r.endDate === tomorrow)) upcomingReturns.push({ record: r, whenLabel: r.endDate === today ? "تنتهي اليوم" : "تنتهي غداً" });
+                    if (days >= 7) longAndDocAlerts.push({ severity: days >= 30 ? "danger" : days >= 15 ? "warn" : "info", tag: isOngoing ? `مستمرة (${days} يوم)` : `مدة طويلة (${days} يوم)`, title: `${r.workerName} — ${r.type}`, desc: `من ${r.startDate} ${isOngoing ? "إلى اليوم (مستمرة)" : "إلى " + r.endDate}` });
+                    if (!(r.document && r.document.name)) longAndDocAlerts.push({ severity: r.type === "حادث عمل" ? "danger" : "warn", tag: "وثيقة مفقودة", title: `${r.workerName} — ${r.type}`, desc: "لم يتم إرفاق وثيقة." });
+                    const k = r.workerName.trim();
+                    if (!byWorker.has(k)) byWorker.set(k, { workerName: k, totalRecords: 0, totalDays: 0, sickDays: 0, accidentDays: 0, shortLeavesCount: 0, monthCounts: new Map(), weekdayCounts: new Map() });
+                    const w = byWorker.get(k); w.totalRecords++; w.totalDays += days; if (r.type === "حادث عمل") w.accidentDays += days; else w.sickDays += days;
+                });
+                const patternAlerts = [];
+                byWorker.forEach(w => { if (w.totalRecords >= 3) patternAlerts.push({ severity: "warn", tag: "نمط تكرار", title: w.workerName, desc: `إجمالي ${w.totalRecords} عطل مسجلة` }); });
+                return { currentlyAbsent, upcomingReturns, longAndDocAlerts, patternAlerts, workersStats: Array.from(byWorker.values()).sort((a, b) => b.totalDays - a.totalDays) };
+            }
+            function renderAll() {
+                populateFilterDropdowns();
+                const filtered = getFilteredRecords(), analytics = computeSmartAlertsAndAnalytics();
+                const totalRecords = records.length, totalDaysAll = records.reduce((s, r) => s + calculateRecordDays(r), 0);
+                document.getElementById("stats-grid").innerHTML = `<div class="stat-card"><span class="stat-title">إجمالي السجلات المسجلة</span><span class="stat-value">${totalRecords}</span><span class="stat-sub">المعروض: ${filtered.length}</span></div><div class="stat-card"><span class="stat-title">الغائبون حالياً</span><span class="stat-value">${analytics.currentlyAbsent.length}</span><span class="stat-sub">مستمرة أو جارية</span></div><div class="stat-card"><span class="stat-title">إجمالي أيام الغياب</span><span class="stat-value">${totalDaysAll}</span><span class="stat-sub">${escapeHtml(formatDaysWithMonthsParens(totalDaysAll))}</span></div><div class="stat-card"><span class="stat-title">متوسط المدة</span><span class="stat-value">${totalRecords ? (totalDaysAll / totalRecords).toFixed(1) : "0.0"}</span><span class="stat-sub">يوم لكل سجل</span></div>`;
+                renderBulkBar(filtered);
+                renderRecordsTable(filtered);
+                renderAbsentTab(analytics);
+                renderAlertsTab(analytics);
+                renderWorkersTab(analytics.workersStats);
+                document.getElementById("count-tab-records").textContent = String(records.length);
+                document.getElementById("count-tab-absent").textContent = String(analytics.currentlyAbsent.length);
+                document.getElementById("count-tab-alerts").textContent = String(analytics.longAndDocAlerts.length + analytics.patternAlerts.length);
+                document.getElementById("count-tab-workers").textContent = String(analytics.workersStats.length);
+                updateBackupReminderUI();
+            }
+            function renderBulkBar(filtered) {
+                const bar = document.getElementById("bulk-bar"), cnt = document.getElementById("bulk-selected-count"), sa = document.getElementById("select-all-rows");
+                const vis = filtered.map(r => r.id), selVis = vis.filter(id => selectedIds.has(id)).length;
+                cnt.textContent = String(selectedIds.size); bar.classList.toggle("visible", selectedIds.size > 0);
+                if (sa) sa.checked = vis.length > 0 && selVis === vis.length;
+            }
+            function renderRecordsTable(filtered) {
+                const tbody = document.getElementById("records-tbody");
+                if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="11"><div class="empty-state">لا توجد سجلات مطابقة.</div></td></tr>'; return; }
+                tbody.innerHTML = filtered.map(r => {
+                    const calDays = calculateRecordDays(r), isOngoing = Boolean(r.isOngoing || !r.endDate), st = getRecordTimeStatus(r);
+                    const docCell = r.document?.name ? `<span class="badge badge-approved">مرفقة</span><div class="row-actions"><button type="button" class="btn btn-outline btn-sm" data-action="preview-doc" data-id="${escapeHtml(r.id)}">معاينة</button><button type="button" class="btn btn-subtle btn-sm" data-action="download-doc" data-id="${escapeHtml(r.id)}">تحميل</button></div>` : '<span class="badge badge-completed">غير مرفقة</span>';
+                    const finishBtn = isOngoing ? `<button type="button" class="btn btn-amber-soft btn-sm" data-action="finish" data-id="${escapeHtml(r.id)}">إنهاء العطلة</button>` : "";
+                    return `<tr><td><input type="checkbox" class="row-cb" data-id="${escapeHtml(r.id)}" ${selectedIds.has(r.id) ? "checked" : ""}></td><td><div class="worker-name-strong">${escapeHtml(r.workerName)}</div></td><td><span class="badge ${r.type === "حادث عمل" ? "badge-accident" : "badge-sick"}">${escapeHtml(r.type)}</span></td><td>${escapeHtml(r.startDate)}</td><td>${isOngoing ? '<span class="badge badge-ongoing">مستمرة</span>' : escapeHtml(r.endDate)}</td><td>${escapeHtml(formatDaysWithMonthsParens(calDays))}</td><td><span class="badge ${st.badgeClass}">${escapeHtml(st.label)}</span></td><td><span class="badge badge-approved">${escapeHtml(r.approvalStatus)}</span></td><td>${docCell}</td><td>${r.notes ? escapeHtml(r.notes) : "—"}</td><td><div class="row-actions">${finishBtn}<button type="button" class="btn btn-outline btn-sm" data-action="extend" data-id="${escapeHtml(r.id)}">تمديد</button><button type="button" class="btn btn-outline btn-sm" data-action="edit" data-id="${escapeHtml(r.id)}">تعديل</button><button type="button" class="btn btn-danger-soft btn-sm" data-action="delete" data-id="${escapeHtml(r.id)}">حذف</button></div></td></tr>`;
+                }).join("");
+            }
+            function renderAbsentTab(a) {
+                document.getElementById("currently-absent-list").innerHTML = a.currentlyAbsent.length ? a.currentlyAbsent.map(i => `<div class="alert-item warn"><div class="alert-header-line"><strong>${escapeHtml(i.record.workerName)}</strong><span class="badge badge-ongoing">${escapeHtml(i.record.type)}</span></div><div class="sub-note">${escapeHtml(formatDaysWithMonthsParens(calculateRecordDays(i.record)))}</div></div>`).join("") : '<div class="empty-state">لا يوجد غائبون حالياً.</div>';
+                document.getElementById("upcoming-returns-list").innerHTML = a.upcomingReturns.length ? a.upcomingReturns.map(i => `<div class="alert-item info"><div class="alert-header-line"><strong>${escapeHtml(i.record.workerName)}</strong><span class="badge badge-upcoming">${escapeHtml(i.whenLabel)}</span></div></div>`).join("") : '<div class="empty-state">لا توجد عودة متوقعة اليوم أو غداً.</div>';
+            }
+            function renderAlertsTab(a) {
+                document.getElementById("long-and-doc-alerts").innerHTML = a.longAndDocAlerts.length ? a.longAndDocAlerts.map(x => `<div class="alert-item ${escapeHtml(x.severity)}"><div class="alert-header-line"><strong>${escapeHtml(x.title)}</strong><span class="badge badge-file">${escapeHtml(x.tag)}</span></div><div class="sub-note">${escapeHtml(x.desc)}</div></div>`).join("") : '<div class="empty-state">لا توجد تنبيهات.</div>';
+                document.getElementById("pattern-alerts").innerHTML = a.patternAlerts.length ? a.patternAlerts.map(x => `<div class="alert-item ${escapeHtml(x.severity)}"><div class="alert-header-line"><strong>${escapeHtml(x.title)}</strong><span class="badge badge-file">${escapeHtml(x.tag)}</span></div><div class="sub-note">${escapeHtml(x.desc)}</div></div>`).join("") : '<div class="empty-state">لا توجد أنماط تكرار.</div>';
+            }
+            function renderWorkersTab(ws) {
+                document.getElementById("workers-report-grid").innerHTML = ws.length ? ws.map((w, i) => `<article class="worker-card"><div class="worker-name-strong">#${i + 1} ${escapeHtml(w.workerName)}</div><div class="sub-note">${escapeHtml(formatDaysWithMonthsParens(w.totalDays))}</div><div class="worker-metrics"><div class="metric-box"><div class="sub-note">مرضية</div><strong>${w.sickDays} يوم</strong></div><div class="metric-box"><div class="sub-note">حوادث عمل</div><strong>${w.accidentDays} يوم</strong></div></div></article>`).join("") : '<div class="empty-state">لا توجد بيانات.</div>';
+            }
+            function populateLinkedRecordsDropdown(wn, ex, sel) {
+                const s1 = document.getElementById("input-linked-record"), s2 = document.getElementById("input-linked-record-alt"), wN = (wn || "").trim().toLowerCase();
+                const m = records.filter(r => (!ex || r.id !== ex) && (!wN || r.workerName.trim().toLowerCase() === wN));
+                const h = '<option value="">لا يوجد ربط بحالة سابقة</option>' + m.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.workerName)} (${escapeHtml(r.startDate)})</option>`).join("");
+                s1.innerHTML = h; s2.innerHTML = h; s1.value = sel || ""; s2.value = sel || "";
+            }
+            function syncAccidentAndLinkUI() { const a = document.getElementById("input-leave-type").value === "حادث عمل"; document.getElementById("accident-file-row").style.display = a ? "grid" : "none"; document.getElementById("normal-link-row").style.display = a ? "none" : "grid"; }
+            function syncOngoingUI() { const o = document.getElementById("input-is-ongoing").checked, e = document.getElementById("input-end-date"); e.disabled = o; if (o) e.value = ""; else if (!e.value) e.value = document.getElementById("input-start-date").value || getTodayStr(); updateModalDurationPreview(); }
+            function updateModalDurationPreview() {
+                const s = document.getElementById("input-start-date").value, o = document.getElementById("input-is-ongoing").checked, e = document.getElementById("input-end-date").value, el = document.getElementById("modal-duration-preview");
+                if (!s || !parseLocalDate(s)) { el.textContent = "0 يوم"; return; }
+                const d = calculateRecordDays({ startDate: s, endDate: o ? "" : (e || s), isOngoing: o });
+                el.textContent = formatDaysWithMonthsParens(d) + (o ? " — مستمرة" : "");
+            }
+            function renderFormDocumentPreview() {
+                const b = document.getElementById("form-doc-preview");
+                if (!draftDocument?.name) { b.innerHTML = '<div class="sub-note">لم يتم إرفاق وثيقة بعد.</div>'; return; }
+                b.innerHTML = `<div class="doc-attached-card"><div><strong>${escapeHtml(draftDocument.name)}</strong><div class="sub-note">${formatBytes(draftDocument.size)}</div></div><button type="button" class="btn btn-danger-soft btn-sm" id="btn-remove-form-doc">إزالة</button></div>`;
+                document.getElementById("btn-remove-form-doc")?.addEventListener("click", () => { draftDocument = null; renderFormDocumentPreview(); });
+            }
+            function openRecordModal(opts) {
+                opts = opts || {}; editingRecordId = null; allowOverlapOnce = false; draftDocument = null;
+                document.getElementById("form-overlap-box").className = "alert-banner warn";
+                const n = document.getElementById("input-worker-name"), t = document.getElementById("input-leave-type"), s = document.getElementById("input-start-date"), e = document.getElementById("input-end-date"), o = document.getElementById("input-is-ongoing"), a = document.getElementById("input-approval-status"), no = document.getElementById("leaves-input-notes");
+                if (opts.editRecord) { const r = opts.editRecord; editingRecordId = r.id; n.value = r.workerName; t.value = r.type; s.value = r.startDate; o.checked = Boolean(r.isOngoing || !r.endDate); e.value = o.checked ? "" : r.endDate; a.value = r.approvalStatus; no.value = r.notes || ""; draftDocument = r.document ? { ...r.document } : null; populateLinkedRecordsDropdown(r.workerName, r.id, r.linkedRecordId); }
+                else if (opts.extendRecord) { const p = opts.extendRecord; n.value = p.workerName; t.value = p.type; const ns = p.endDate ? addDaysToStr(p.endDate, 1) : getTodayStr(); s.value = ns; o.checked = false; e.value = ns; a.value = "قيد المراجعة"; no.value = "تمديد عطلة"; populateLinkedRecordsDropdown(p.workerName, null, p.id); }
+                else { const td = getTodayStr(); n.value = ""; t.value = "عطلة مرضية"; s.value = td; o.checked = false; e.value = td; a.value = "مقبولة"; no.value = ""; populateLinkedRecordsDropdown("", null, ""); }
+                renderFormDocumentPreview(); syncAccidentAndLinkUI(); syncOngoingUI(); document.getElementById("record-modal").classList.add("open");
+            }
+            function closeRecordModal() { document.getElementById("record-modal").classList.remove("open"); }
+            function handleRecordFormSubmit(ev) {
+                ev.preventDefault();
+                const wn = document.getElementById("input-worker-name").value.trim(), t = document.getElementById("input-leave-type").value, s = document.getElementById("input-start-date").value, o = document.getElementById("input-is-ongoing").checked, e = o ? "" : document.getElementById("input-end-date").value;
+                if (!wn || !s || (!o && (!e || parseLocalDate(e) < parseLocalDate(s)))) return;
+                const cand = { workerName: wn, type: t, accidentFileStatus: t === "حادث عمل" ? document.getElementById("input-accident-status").value : "", linkedRecordId: document.getElementById("input-linked-record").value || document.getElementById("input-linked-record-alt").value, startDate: s, endDate: e, isOngoing: o, approvalStatus: document.getElementById("input-approval-status").value, notes: document.getElementById("leaves-input-notes").value.trim(), document: draftDocument ? { ...draftDocument } : null };
+                if (!allowOverlapOnce && checkDateOverlap(cand, editingRecordId)) { document.getElementById("form-overlap-text").textContent = "تنبيه تداخل تواريخ مع سجل سابق."; document.getElementById("form-overlap-box").className = "alert-banner warn show"; return; }
+                if (editingRecordId) { const i = records.findIndex(r => r.id === editingRecordId); if (i !== -1) records[i] = { ...records[i], ...cand }; }
+                else records.unshift({ id: "rec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), ...cand, createdAt: new Date().toISOString() });
+                saveToStorage(); closeRecordModal(); renderAll(); showToast("تم حفظ السجل.");
+            }
+            function openFinishModal(id) { const r = records.find(x => x.id === id); if (!r) return; finishingRecordId = id; document.getElementById("finish-worker-summary").textContent = `${r.workerName} — ${r.type}`; document.getElementById("finish-end-date").value = getTodayStr(); document.getElementById("finish-modal").classList.add("open"); }
+            function closeFinishModal() { finishingRecordId = null; document.getElementById("finish-modal").classList.remove("open"); }
+            function confirmFinishOngoingLeave() { const r = records.find(x => x.id === finishingRecordId), e = document.getElementById("finish-end-date").value; if (!r || !e || parseLocalDate(e) < parseLocalDate(r.startDate)) return; r.isOngoing = false; r.endDate = e; saveToStorage(); closeFinishModal(); renderAll(); showToast("تم إنهاء العطلة."); }
+            function escapeCsvField(v) { const s = String(v ?? ""); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
+            function exportToCsv() { if (!records.length) return; const lines = [["العامل", "النوع", "البداية", "النهاية", "الحالة", "الملاحظات"].map(escapeCsvField).join(",")].concat(records.map(r => [r.workerName, r.type, r.startDate, r.isOngoing ? "مستمرة" : r.endDate, r.approvalStatus, r.notes || ""].map(escapeCsvField).join(","))); const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" }), u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = `العطل_${getTodayStr()}.csv`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u); }
+            function exportBackupJson() { const blob = new Blob([JSON.stringify({ app: "sick_leave_tracker", version: 3, exportedAt: new Date().toISOString(), records }, null, 2)], { type: "application/json;charset=utf-8;" }), u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = `نسخة_احتياطية_${getTodayStr()}.json`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u); markBackupDone(); }
+            function handleImportJsonFile(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { try { const p = JSON.parse(String(ev.target.result || "{}")), list = Array.isArray(p) ? p : p.records; if (Array.isArray(list)) { records = list.map(sanitizeRecord).filter(Boolean); selectedIds.clear(); saveToStorage(); renderAll(); } } catch (_) {} finally { e.target.value = ""; } }; r.readAsText(f, "utf-8"); }
+            function handleClearAllData() { if (!records.length) return; openConfirmModal("مسح الكل", "هل أنت متأكد من مسح جميع البيانات؟", () => { records = []; selectedIds.clear(); saveToStorage(); renderAll(); }); }
+            function bindEvents() {
+                document.getElementById("btn-open-add").addEventListener("click", () => openRecordModal());
+                document.getElementById("close-record-modal").addEventListener("click", closeRecordModal);
+                document.getElementById("cancel-record-modal").addEventListener("click", closeRecordModal);
+                document.getElementById("record-form").addEventListener("submit", handleRecordFormSubmit);
+                document.getElementById("btn-confirm-overlap").addEventListener("click", () => { allowOverlapOnce = true; document.getElementById("record-form").requestSubmit(); });
+                document.getElementById("input-leave-type").addEventListener("change", syncAccidentAndLinkUI);
+                document.getElementById("input-is-ongoing").addEventListener("change", syncOngoingUI);
+                document.getElementById("input-start-date").addEventListener("change", updateModalDurationPreview);
+                document.getElementById("input-end-date").addEventListener("change", updateModalDurationPreview);
+                document.getElementById("input-document-file").addEventListener("change", e => { const f = e.target.files?.[0]; if (!f || f.size > MAX_DOC_BYTES) return; const r = new FileReader(); r.onload = ev => { draftDocument = { name: f.name, type: f.type, size: f.size, dataUrl: String(ev.target.result || ""), addedAt: new Date().toISOString() }; renderFormDocumentPreview(); }; r.readAsDataURL(f); });
+                document.querySelectorAll(".template-chip").forEach(c => c.addEventListener("click", () => { const el = document.getElementById("leaves-input-notes"); el.value = el.value.trim() ? `${el.value.trim()} — ${c.dataset.tpl}` : c.dataset.tpl; }));
+                document.getElementById("close-doc-modal").addEventListener("click", () => document.getElementById("doc-modal").classList.remove("open"));
+                document.getElementById("close-doc-modal-btn").addEventListener("click", () => document.getElementById("doc-modal").classList.remove("open"));
+                document.getElementById("download-doc-modal-btn").addEventListener("click", () => { if (!currentPreviewDoc?.dataUrl) return; const a = document.createElement("a"); a.href = currentPreviewDoc.dataUrl; a.download = currentPreviewDoc.name || "وثيقة"; document.body.appendChild(a); a.click(); a.remove(); });
+                document.getElementById("close-finish-modal").addEventListener("click", closeFinishModal);
+                document.getElementById("cancel-finish-modal").addEventListener("click", closeFinishModal);
+                document.getElementById("confirm-finish-btn").addEventListener("click", confirmFinishOngoingLeave);
+                document.getElementById("close-confirm-modal").addEventListener("click", closeConfirmModal);
+                document.getElementById("cancel-confirm-btn").addEventListener("click", closeConfirmModal);
+                document.getElementById("accept-confirm-btn").addEventListener("click", () => { const cb = confirmCallback; closeConfirmModal(); cb?.(); });
+                document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => { activeTab = b.dataset.tab || "records"; document.querySelectorAll(".tab-btn").forEach(x => x.classList.toggle("active", x === b)); document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + activeTab)); }));
+                ["filter-search", "filter-month", "filter-worker", "leaves-filter-type", "filter-status"].forEach(id => document.getElementById(id).addEventListener(id === "filter-search" ? "input" : "change", renderAll));
+                document.getElementById("btn-reset-filters").addEventListener("click", () => { ["filter-search", "filter-month", "filter-worker", "leaves-filter-type", "filter-status"].forEach(id => document.getElementById(id).value = id === "filter-search" ? "" : "all"); renderAll(); });
+                document.getElementById("select-all-rows").addEventListener("change", e => { getFilteredRecords().forEach(r => e.target.checked ? selectedIds.add(r.id) : selectedIds.delete(r.id)); renderAll(); });
+                document.getElementById("records-tbody").addEventListener("change", e => { if (e.target.classList.contains("row-cb")) { const id = e.target.dataset.id; if (id) e.target.checked ? selectedIds.add(id) : selectedIds.delete(id); renderBulkBar(getFilteredRecords()); } });
+                document.querySelectorAll("[data-bulk-status]").forEach(b => b.addEventListener("click", () => { if (!selectedIds.size) return; records.forEach(r => { if (selectedIds.has(r.id)) r.approvalStatus = b.dataset.bulkStatus; }); selectedIds.clear(); saveToStorage(); renderAll(); }));
+                document.getElementById("btn-bulk-clear").addEventListener("click", () => { selectedIds.clear(); renderAll(); });
+                document.getElementById("records-tbody").addEventListener("click", e => {
+                    const b = e.target.closest("button[data-action]"); if (!b) return;
+                    const id = b.dataset.id, r = records.find(x => x.id === id); if (!r) return;
+                    const act = b.dataset.action;
+                    if (act === "finish") openFinishModal(id);
+                    else if (act === "extend") openRecordModal({ extendRecord: r });
+                    else if (act === "edit") openRecordModal({ editRecord: r });
+                    else if (act === "delete") openConfirmModal("حذف", `حذف سجل ${r.workerName}؟`, () => { records = records.filter(x => x.id !== id); selectedIds.delete(id); saveToStorage(); renderAll(); });
+                    else if (act === "preview-doc" && r.document) { currentPreviewDoc = r.document; document.getElementById("doc-modal-title").textContent = r.workerName; document.getElementById("doc-modal-stage").innerHTML = (r.document.type || "").includes("pdf") ? `<iframe src="${r.document.dataUrl}"></iframe>` : `<img src="${r.document.dataUrl}" alt="">`; document.getElementById("doc-modal").classList.add("open"); }
+                    else if (act === "download-doc" && r.document?.dataUrl) { const a = document.createElement("a"); a.href = r.document.dataUrl; a.download = r.document.name; document.body.appendChild(a); a.click(); a.remove(); }
+                });
+                document.getElementById("btn-export-csv").addEventListener("click", exportToCsv);
+                document.getElementById("btn-export-json").addEventListener("click", exportBackupJson);
+                document.getElementById("btn-import-json-trigger").addEventListener("click", () => document.getElementById("input-import-json").click());
+                document.getElementById("input-import-json").addEventListener("change", handleImportJsonFile);
+                document.getElementById("btn-print-report").addEventListener("click", () => window.print());
+                document.getElementById("btn-clear-all").addEventListener("click", handleClearAllData);
+            }
+            loadFromStorage(); bindEvents(); renderAll();
+        };
+    </script>
+    <script>
+        window.__initDocsModule = function () {
+            "use strict";
+            const STORAGE_KEY = "hr_standalone_doc_requests_v1", THEME_KEY = "hr_doc_requests_theme_v1";
+            const STANDARD_DOCS = ["ATS", "Attestation de travail", "Certificat de travail", "Fiche de paie", "Déclaration d'accident du travail", "Relevé des émoluments", "Attestation de travail CNR", "Attestation de salaire CNR"];
+            let requests = [], customDocsDraft = [], editingId = null;
+            function getTodayStr() { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; }
+            function escapeHtml(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+            function escapeCsvField(v) { const s = String(v ?? ""); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
+            function showToast(m) { const c = document.getElementById("toast-container"); if (!c) return; const e = document.createElement("div"); e.className = "toast-item"; e.textContent = m; c.appendChild(e); setTimeout(() => e.remove(), 3000); }
+            function applyTheme(t) { const d = t === "dark"; document.documentElement.setAttribute("data-theme", d ? "dark" : "light"); document.getElementById("btn-theme").textContent = d ? "الوضع النهاري" : "الوضع الليلي"; try { localStorage.setItem(THEME_KEY, d ? "dark" : "light"); } catch (_) {} }
+            function sanitizeItem(item) {
+                if (!item || typeof item !== "object") return null;
+                const workerName = String(item.workerName || "").trim(), docs = Array.isArray(item.documents) ? item.documents.map(d => String(d || "").trim()).filter(Boolean) : [];
+                if (!workerName || !docs.length) return null;
+                const valid = ["قيد المعالجة", "جاهزة للتسليم", "مسلمة"];
+                return { id: String(item.id || ("doc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7))), workerName, documents: Array.from(new Set(docs)), requestDate: String(item.requestDate || getTodayStr()), status: valid.includes(item.status) ? item.status : "قيد المعالجة", notes: String(item.notes || "").trim(), createdAt: item.createdAt || new Date().toISOString() };
+            }
+            function loadData() { try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); requests = Array.isArray(p) ? p.map(sanitizeItem).filter(Boolean) : []; } catch (_) { requests = []; } }
+            function saveData() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(requests)); } catch (_) {} }
+            function syncCheckboxStyles() { document.querySelectorAll(".doc-cb").forEach(cb => cb.closest(".checkbox-line")?.classList.toggle("is-checked", cb.checked)); }
+            function renderCustomChips() { document.getElementById("custom-chips").innerHTML = customDocsDraft.map((d, i) => `<span class="badge badge-file">${escapeHtml(d)} <button type="button" data-rm-custom="${i}" style="border:none;background:transparent;color:var(--red-text);font-weight:800;">×</button></span>`).join(""); }
+            function resetForm() { editingId = null; customDocsDraft = []; document.getElementById("input-worker").value = ""; document.getElementById("input-date").value = getTodayStr(); document.getElementById("input-custom-doc").value = ""; document.getElementById("input-status").value = "قيد المعالجة"; document.getElementById("docs-input-notes").value = ""; document.querySelectorAll(".doc-cb").forEach(cb => cb.checked = false); syncCheckboxStyles(); document.getElementById("form-title").textContent = "إدراج طلب وثائق جديد"; document.getElementById("btn-submit").textContent = "حفظ طلب الوثائق"; renderCustomChips(); }
+            function renderStatsAndBreakdown() {
+                let p = 0, rdy = 0, del = 0; const ws = new Set(), cnt = {};
+                STANDARD_DOCS.forEach(d => cnt[d] = 0);
+                requests.forEach(r => { ws.add(r.workerName); if (r.status === "جاهزة للتسليم") rdy++; else if (r.status === "مسلمة") del++; else p++; r.documents.forEach(d => { if (d in cnt) cnt[d]++; }); });
+                document.getElementById("stat-total").textContent = String(requests.length); document.getElementById("stat-pending").textContent = String(p); document.getElementById("stat-ready").textContent = String(rdy); document.getElementById("stat-delivered").textContent = String(del);
+                document.getElementById("docs-workers-datalist").innerHTML = Array.from(ws).sort((a, b) => a.localeCompare(b, "ar")).map(w => `<option value="${escapeHtml(w)}"></option>`).join("");
+                const maxC = Math.max(1, ...Object.values(cnt));
+                document.getElementById("docs-breakdown").innerHTML = STANDARD_DOCS.map(d => `<div class="breakdown-row"><span class="breakdown-label">${escapeHtml(d)}</span><div class="progress-track"><div class="progress-fill" style="width:${Math.round((cnt[d] / maxC) * 100)}%;"></div></div><span class="breakdown-count">${cnt[d]}</span></div>`).join("");
+            }
+            function renderTable() {
+                const st = document.getElementById("docs-filter-status").value;
+                document.querySelectorAll(".stat-card").forEach(c => c.classList.toggle("active-filter", c.dataset.statStatus === st));
+                const q = (document.getElementById("docs-filter-search").value || "").trim().toLowerCase(), t = document.getElementById("docs-filter-type").value;
+                const filtered = requests.filter(r => (st === "all" || r.status === st) && (t === "all" || (t === "__custom__" ? r.documents.some(d => !STANDARD_DOCS.includes(d)) : r.documents.includes(t))) && (!q || [r.workerName, r.notes, ...r.documents].join(" ").toLowerCase().includes(q)));
+                document.getElementById("results-count").textContent = String(filtered.length);
+                const tbody = document.getElementById("requests-tbody");
+                if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state">لا توجد طلبات وثائق مسجلة مطابقة.</div></td></tr>'; return; }
+                tbody.innerHTML = filtered.map(r => `<tr><td><div class="worker-name">${escapeHtml(r.workerName)}</div><div class="worker-sub">${r.documents.length} وثائق</div></td><td><div style="display:flex;flex-wrap:wrap;gap:4px;">${r.documents.map(d => `<span class="badge badge-file">${escapeHtml(d)}</span>`).join(" ")}</div></td><td>${escapeHtml(r.requestDate)}</td><td><select class="quick-status-select" data-quick-status="${escapeHtml(r.id)}">${["قيد المعالجة", "جاهزة للتسليم", "مسلمة"].map(s => `<option value="${s}"${s === r.status ? " selected" : ""}>${s}</option>`).join("")}</select></td><td>${r.notes ? escapeHtml(r.notes) : "—"}</td><td><div class="row-actions"><button type="button" class="btn btn-outline btn-sm" data-action="edit" data-id="${escapeHtml(r.id)}">تعديل</button><button type="button" class="btn btn-danger-soft btn-sm" data-action="delete" data-id="${escapeHtml(r.id)}">حذف</button></div></td></tr>`).join("");
+            }
+            try { const t = localStorage.getItem(THEME_KEY); if (t) applyTheme(t); } catch (_) {}
+            loadData(); document.getElementById("input-date").value = getTodayStr(); renderStatsAndBreakdown(); renderTable();
+            document.getElementById("btn-theme").addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+            document.querySelectorAll(".doc-cb").forEach(cb => cb.addEventListener("change", syncCheckboxStyles));
+            document.getElementById("btn-select-all").addEventListener("click", () => { document.querySelectorAll(".doc-cb").forEach(cb => cb.checked = true); syncCheckboxStyles(); });
+            document.getElementById("btn-clear-docs").addEventListener("click", () => { document.querySelectorAll(".doc-cb").forEach(cb => cb.checked = false); syncCheckboxStyles(); });
+            document.querySelectorAll(".stat-card[data-stat-status]").forEach(c => c.addEventListener("click", () => { document.getElementById("docs-filter-status").value = c.dataset.statStatus; renderTable(); }));
+            document.getElementById("docs-doc-request-form").addEventListener("submit", e => {
+                e.preventDefault(); const wn = document.getElementById("input-worker").value.trim(), typed = document.getElementById("input-custom-doc").value.trim();
+                if (typed && !customDocsDraft.includes(typed)) customDocsDraft.push(typed);
+                const docs = Array.from(new Set([...Array.from(document.querySelectorAll(".doc-cb")).filter(cb => cb.checked).map(cb => cb.value), ...customDocsDraft]));
+                if (!wn || !docs.length) return;
+                const payload = { workerName: wn, documents: docs, requestDate: document.getElementById("input-date").value || getTodayStr(), status: document.getElementById("input-status").value, notes: document.getElementById("docs-input-notes").value.trim() };
+                if (editingId) { const i = requests.findIndex(r => r.id === editingId); if (i !== -1) requests[i] = { ...requests[i], ...payload }; }
+                else requests.unshift({ id: "doc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7), ...payload, createdAt: new Date().toISOString() });
+                saveData(); resetForm(); renderStatsAndBreakdown(); renderTable(); showToast("تم حفظ الطلب.");
+            });
+            document.getElementById("btn-add-custom").addEventListener("click", () => { const i = document.getElementById("input-custom-doc"), v = i.value.trim(); if (v && !customDocsDraft.includes(v)) { customDocsDraft.push(v); renderCustomChips(); } i.value = ""; });
+            document.getElementById("custom-chips").addEventListener("click", e => { const b = e.target.closest("button[data-rm-custom]"); if (b) { customDocsDraft.splice(+b.dataset.rmCustom, 1); renderCustomChips(); } });
+            document.getElementById("btn-reset-form").addEventListener("click", resetForm);
+            ["docs-filter-search", "docs-filter-type", "docs-filter-status"].forEach(id => document.getElementById(id).addEventListener(id === "docs-filter-search" ? "input" : "change", renderTable));
+            document.getElementById("docs-btn-reset-filters").addEventListener("click", () => { ["docs-filter-search", "docs-filter-type", "docs-filter-status"].forEach(id => document.getElementById(id).value = id === "docs-filter-search" ? "" : "all"); renderTable(); });
+            document.getElementById("requests-tbody").addEventListener("change", e => { const s = e.target.closest("select[data-quick-status]"); if (!s) return; const r = requests.find(x => x.id === s.dataset.quickStatus); if (r) { r.status = s.value; saveData(); renderStatsAndBreakdown(); } });
+            document.getElementById("requests-tbody").addEventListener("click", e => {
+                const b = e.target.closest("button[data-action]"); if (!b) return;
+                const id = b.dataset.id, r = requests.find(x => x.id === id); if (!r) return;
+                if (b.dataset.action === "edit") { editingId = r.id; document.getElementById("input-worker").value = r.workerName; document.getElementById("input-date").value = r.requestDate; document.getElementById("input-status").value = r.status; document.getElementById("docs-input-notes").value = r.notes; document.querySelectorAll(".doc-cb").forEach(cb => cb.checked = r.documents.includes(cb.value)); syncCheckboxStyles(); customDocsDraft = r.documents.filter(d => !STANDARD_DOCS.includes(d)); renderCustomChips(); document.getElementById("form-title").textContent = "تعديل طلب وثائق"; document.getElementById("btn-submit").textContent = "تحديث الطلب"; }
+                else { requests = requests.filter(x => x.id !== id); saveData(); renderStatsAndBreakdown(); renderTable(); }
+            });
+            document.getElementById("docs-btn-export-csv").addEventListener("click", () => { if (!requests.length) return; const lines = [["العامل", "الوثائق", "التاريخ", "الحالة", "الملاحظات"].map(escapeCsvField).join(",")].concat(requests.map(r => [r.workerName, r.documents.join(" | "), r.requestDate, r.status, r.notes || ""].map(escapeCsvField).join(","))); const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" }), u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = `طلبات_الوثائق_${getTodayStr()}.csv`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u); });
+            document.getElementById("docs-btn-export-json").addEventListener("click", () => { const blob = new Blob([JSON.stringify({ app: "worker_doc_requests", version: 2, exportedAt: new Date().toISOString(), requests }, null, 2)], { type: "application/json;charset=utf-8;" }), u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = `نسخة_احتياطية_الوثائق_${getTodayStr()}.json`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u); });
+            document.getElementById("docs-btn-import-json-trigger").addEventListener("click", () => document.getElementById("docs-input-import-json").click());
+            document.getElementById("docs-input-import-json").addEventListener("change", e => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { try { const p = JSON.parse(String(ev.target.result || "{}")), list = Array.isArray(p) ? p : p.requests; if (Array.isArray(list)) { requests = list.map(sanitizeItem).filter(Boolean); saveData(); renderStatsAndBreakdown(); renderTable(); } } catch (_) {} finally { e.target.value = ""; } }; r.readAsText(f, "utf-8"); });
+            document.getElementById("btn-print").addEventListener("click", () => window.print());
+        };
+    </script>
+    <script>
+        (function () {
+            "use strict";
+            const LEAVES_KEY = "hr_sick_leave_accident_records_v3", DOCS_KEY = "hr_standalone_doc_requests_v1";
+            let leavesInited = false, docsInited = false;
+
+            function escapeHtml(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+            function parseLocalDate(s) {
+                if (!s || typeof s !== "string") return null;
+                const p = s.split("-");
+                if (p.length !== 3) return null;
+                const y = +p[0], m = +p[1], d = +p[2];
+                const dt = new Date(y, m - 1, d);
+                if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+                dt.setHours(0, 0, 0, 0);
+                return dt;
+            }
+            function getTodayStr() { const n = new Date(); n.setHours(0, 0, 0, 0); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; }
+            function getPrevMonthYm(nowDate) {
+                const d = new Date(nowDate.getFullYear(), nowDate.getMonth() - 1, 1);
+                return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+            }
+
+            function renderHomeNotices(leaves) {
+                const now = new Date();
+                now.setHours(0, 0, 0, 0);
+                const dayOfMonth = now.getDate();
+                const todayStr = getTodayStr();
+                const prevMonthYm = getPrevMonthYm(now);
+                const isReminderWindow = (dayOfMonth === 2 || dayOfMonth === 3);
+
+                const banner = document.getElementById("home-notice-date-banner");
+                const badge = document.getElementById("home-notice-window-badge");
+                if (banner) {
+                    banner.textContent = isReminderWindow
+                        ? `اليوم هو ${todayStr} (اليوم ${dayOfMonth} من الشهر): فترة التذكير المفعّلة لإعداد ATS و La Reprise للشهر السابق (${prevMonthYm}).`
+                        : `اليوم هو ${todayStr} (اليوم ${dayOfMonth} من الشهر): التذكير الشهري لـ ATS و La Reprise ينشط رسمياً في اليوم 2 و 3 من كل شهر (مع عرض المعاينة أدناه).`;
+                }
+                if (badge) {
+                    badge.textContent = isReminderWindow ? `تذكير نشط (اليوم ${dayOfMonth})` : `موعد التذكير: 2 و 3 من الشهر`;
+                    badge.className = isReminderWindow ? "badge badge-approved" : "badge badge-file";
+                }
+
+                const list = Array.isArray(leaves) ? leaves.filter(r => r && r.workerName && r.startDate) : [];
+
+                const prevMonthEnded = isReminderWindow ? list.filter(r => {
+                    const ongoing = Boolean(r.isOngoing || !r.endDate);
+                    if (ongoing || !r.endDate) return false;
+                    return r.endDate.slice(0, 7) === prevMonthYm;
+                }) : [];
+
+                const ongoingLeaves = list.filter(r => {
+                    const ongoing = Boolean(r.isOngoing || !r.endDate);
+                    return ongoing && r.startDate <= todayStr;
+                });
+
+                const endingSoon = list.filter(r => {
+                    const ongoing = Boolean(r.isOngoing || !r.endDate);
+                    if (ongoing || !r.endDate) return false;
+                    const endDt = parseLocalDate(r.endDate);
+                    if (!endDt) return false;
+                    const diffDays = Math.round((endDt.getTime() - now.getTime()) / 86400000);
+                    return diffDays >= 0 && diffDays <= 7;
+                });
+
+                const renderCards = (items, emptyMsg, tagLabel) => {
+                    if (!items.length) return `<div class="notice-empty">${escapeHtml(emptyMsg)}</div>`;
+                    return items.map(r => {
+                        const ongoing = Boolean(r.isOngoing || !r.endDate);
+                        const periodText = ongoing
+                            ? `من ${r.startDate} — مستمرة بدون نهاية`
+                            : `من ${r.startDate} إلى ${r.endDate}`;
+                        return `<div class="notice-item">
+                            <div class="notice-item-head">
+                                <span>${escapeHtml(r.workerName)}</span>
+                                <span class="badge ${r.type === "حادث عمل" ? "badge-accident" : "badge-sick"}">${escapeHtml(r.type || "عطلة مرضية")}</span>
+                            </div>
+                            <div class="notice-item-meta">${escapeHtml(periodText)}</div>
+                            <div class="notice-item-meta" style="font-weight:700;color:var(--primary-text);">إعداد: ATS + La Reprise (${escapeHtml(tagLabel)})</div>
+                        </div>`;
+                    }).join("");
+                };
+
+                document.getElementById("home-count-ending").textContent = String(endingSoon.length);
+                document.getElementById("home-list-ending").innerHTML = renderCards(endingSoon, "لا توجد عطل أو حوادث عمل ستنتهي خلال 7 أيام.", "قرب الانتهاء");
+            }
+
+            function refreshHomeMetrics() {
+                let leaves = [], docs = [];
+                try { leaves = JSON.parse(localStorage.getItem(LEAVES_KEY) || "[]"); } catch (_) {}
+                try { docs = JSON.parse(localStorage.getItem(DOCS_KEY) || "[]"); } catch (_) {}
+                const today = getTodayStr();
+                const absentCount = Array.isArray(leaves) ? leaves.filter(r => r?.startDate && (Boolean(r.isOngoing || !r.endDate) ? r.startDate <= today : r.startDate <= today && r.endDate >= today)).length : 0;
+                const pendingDocs = Array.isArray(docs) ? docs.filter(d => d?.status === "قيد المعالجة").length : 0;
+                const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+                setText("home-leaves-total", String(Array.isArray(leaves) ? leaves.length : 0));
+                setText("home-leaves-absent", String(absentCount));
+                setText("home-pill-leaves", `العطل: ${Array.isArray(leaves) ? leaves.length : 0} سجل`);
+                setText("home-docs-total", String(Array.isArray(docs) ? docs.length : 0));
+                setText("home-docs-pending", String(pendingDocs));
+                setText("home-pill-docs", `الوثائق: ${Array.isArray(docs) ? docs.length : 0} طلب`);
+                renderHomeNotices(leaves);
+            }
+
+            function navigateTo(route) {
+                const target = (route === "leaves" || route === "docs") ? route : "home";
+                document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === "view-" + target));
+                document.querySelectorAll(".nav-pill").forEach(b => b.classList.toggle("active", b.dataset.route === target));
+                if (target === "leaves" && !leavesInited && typeof window.__initLeavesModule === "function") { window.__initLeavesModule(); leavesInited = true; }
+                if (target === "docs" && !docsInited && typeof window.__initDocsModule === "function") { window.__initDocsModule(); docsInited = true; }
+                refreshHomeMetrics();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            window.addEventListener("DOMContentLoaded", () => {
+                refreshHomeMetrics();
+                document.querySelectorAll("[data-route]").forEach(el => el.addEventListener("click", () => navigateTo(el.dataset.route)));
+                window.addEventListener("storage", refreshHomeMetrics);
+                document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshHomeMetrics(); });
+            });
+        })();
+    </script>
+</body>
+</html>
